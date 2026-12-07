@@ -67,7 +67,7 @@
                           {% set specific_field_options = field_options|merge(additional_field_options[field]|default({})) %}
 
                           {% if field is same as 'name' %}
-                              {{ fields.autoNameField('name', item, (item_type == 'Contact' ? __('Surname') : __('Name')), withtemplate, specific_field_options) }}
+                              {{ fields.autoNameField('name', item, (item_type == 'Contact' ? __('Surname') : __('Name')), withtemplate, {'maxlength': 255}|merge(specific_field_options)) }}
                           {% elseif field is same as 'firstname' %}
                               {{ fields.autoNameField('firstname', item, __('First name'), withtemplate, specific_field_options) }}
                           {% elseif field is same as 'template_name' and withtemplate == 1 and no_header %}
